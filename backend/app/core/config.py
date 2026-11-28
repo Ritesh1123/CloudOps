@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     )
 
     FAILURE_THRESHOLD: int = 3
+    REDIS_URL: str = "redis://localhost:6379/0"
 
 
 settings = Settings()
