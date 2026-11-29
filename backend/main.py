@@ -13,6 +13,7 @@ from app.api.v1.users import router as users_router
 from app.api.v1.services import router as services_router
 from app.api.v1.monitoring import router as monitoring_router
 from app.api.v1.incidents import router as incidents_router
+from app.api.v1.dashboard import router as dashboard_router
 
 
 app = FastAPI(
@@ -45,6 +46,11 @@ app.include_router(
 
 app.include_router(
     access_router,
+    prefix="/api/v1"
+)
+
+app.include_router(
+    dashboard_router,
     prefix="/api/v1"
 )
 
