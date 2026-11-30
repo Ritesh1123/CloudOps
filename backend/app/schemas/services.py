@@ -1,7 +1,9 @@
 
 from typing import Literal
 from datetime import datetime
+
 from app.core.url_validation import validate_health_url
+from app.models.service import ServiceStatus
 
 from pydantic import (
     BaseModel,
@@ -11,8 +13,6 @@ from pydantic import (
     field_validator
 )
 
-from app.models.service import ServiceStatus
-
 
 Environment = Literal[
     "DEVELOPMENT",
@@ -21,8 +21,16 @@ Environment = Literal[
 ]
 
 
+# --------------------------------------------------
+# CREATE SERVICE SCHEMA
+# --------------------------------------------------
+
 class ServiceCreate(BaseModel):
-    name: str = Field(min_length=2, max_length=100)
+    name: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
     health_url: HttpUrl
     environment: Environment
 
@@ -46,6 +54,10 @@ class ServiceCreate(BaseModel):
         return value
 
 
+# --------------------------------------------------
+# UPDATE SERVICE SCHEMA
+# --------------------------------------------------
+
 class ServiceUpdate(BaseModel):
     name: str | None = Field(
         default=None,
@@ -54,6 +66,7 @@ class ServiceUpdate(BaseModel):
     )
 
     health_url: HttpUrl | None = None
+
     environment: Environment | None = None
 
     check_interval_seconds: int | None = Field(
@@ -68,6 +81,9 @@ class ServiceUpdate(BaseModel):
         le=60
     )
 
+    # Allow service activation and deactivation
+    is_active: bool | None = None
+
     @field_validator("health_url")
     @classmethod
     def check_health_url(cls, value):
@@ -76,23 +92,39 @@ class ServiceUpdate(BaseModel):
         return value
 
 
+# --------------------------------------------------
+# SERVICE RESPONSE SCHEMA
+# --------------------------------------------------
+
 class ServiceResponse(BaseModel):
     id: int
     name: str
     health_url: str
     environment: str
+
     check_interval_seconds: int
     timeout_seconds: int
+
     current_status: ServiceStatus
     consecutive_failures: int
+
     is_active: bool
+
     created_by_id: int
+
     last_checked_at: datetime | None
+
     created_at: datetime
     updated_at: datetime
 
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(
+        from_attributes=True
+    )
 
+
+# --------------------------------------------------
+# SERVICE LIST RESPONSE SCHEMA
+# --------------------------------------------------
 
 class ServiceListResponse(BaseModel):
     items: list[ServiceResponse]

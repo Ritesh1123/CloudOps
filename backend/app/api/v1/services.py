@@ -4,16 +4,19 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.models.user import User, UserRole
+
 from app.schemas.services import (
     ServiceCreate,
     ServiceUpdate,
     ServiceResponse,
     ServiceListResponse
 )
+
 from app.core.dependencies import (
     get_current_user,
     require_roles
 )
+
 from app.services.service_service import (
     create_service,
     get_services,
@@ -28,6 +31,10 @@ router = APIRouter(
     tags=["Service Management"]
 )
 
+
+# --------------------------------------------------
+# CREATE SERVICE
+# --------------------------------------------------
 
 @router.post(
     "",
@@ -44,6 +51,10 @@ def register_service(
     return create_service(db, service_data, current_user)
 
 
+# --------------------------------------------------
+# GET ALL SERVICES
+# --------------------------------------------------
+
 @router.get(
     "",
     response_model=ServiceListResponse
@@ -58,8 +69,35 @@ def list_services(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    return get_services(db, page, page_size, environment)
+    return get_services(
+        db,
+        page,
+        page_size,
+        environment
+    )
 
+
+# --------------------------------------------------
+# DEACTIVATE SERVICE
+# --------------------------------------------------
+
+@router.patch(
+    "/{service_id}/deactivate",
+    response_model=ServiceResponse
+)
+def deactivate_service_endpoint(
+    service_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(
+        require_roles(UserRole.ADMIN)
+    )
+):
+    return deactivate_service(db, service_id)
+
+
+# --------------------------------------------------
+# GET SERVICE BY ID
+# --------------------------------------------------
 
 @router.get(
     "/{service_id}",
@@ -73,6 +111,10 @@ def service_details(
     return get_service_by_id(db, service_id)
 
 
+# --------------------------------------------------
+# UPDATE SERVICE
+# --------------------------------------------------
+
 @router.patch(
     "/{service_id}",
     response_model=ServiceResponse
@@ -85,8 +127,16 @@ def edit_service(
         require_roles(UserRole.ADMIN, UserRole.DEVELOPER)
     )
 ):
-    return update_service(db, service_id, service_data)
+    return update_service(
+        db,
+        service_id,
+        service_data
+    )
 
+
+# --------------------------------------------------
+# DELETE / DEACTIVATE SERVICE (BACKWARD COMPATIBILITY)
+# --------------------------------------------------
 
 @router.delete(
     "/{service_id}",
