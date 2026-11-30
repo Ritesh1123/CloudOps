@@ -1,3 +1,4 @@
+
 import {
   BrowserRouter,
   Routes,
@@ -9,9 +10,10 @@ import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
 
-import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import Services from "./pages/Services";
 
 function App() {
   return (
@@ -28,28 +30,20 @@ function App() {
                 element={<Navigate to="/dashboard" replace />}
               />
 
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/services" element={<Placeholder title="Services" />} />
-              <Route path="/incidents" element={<Placeholder title="Incidents" />} />
-              <Route path="/settings" element={<Placeholder title="Settings" />} />
+              <Route
+                path="/dashboard"
+                element={<Dashboard />}
+              />
+
+              <Route
+                path="/services"
+                element={<Services />}
+              />
             </Route>
           </Route>
-
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
-  );
-}
-
-function Placeholder({ title }) {
-  return (
-    <div className="p-8 text-white">
-      <h1 className="text-2xl font-bold">{title}</h1>
-      <p className="mt-2 text-slate-400">
-        This section will be implemented in an upcoming development day.
-      </p>
-    </div>
   );
 }
 
