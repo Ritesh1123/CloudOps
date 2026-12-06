@@ -14,7 +14,7 @@ from app.api.v1.services import router as services_router
 from app.api.v1.monitoring import router as monitoring_router
 from app.api.v1.incidents import router as incidents_router
 from app.api.v1.dashboard import router as dashboard_router
-
+from app.api.v1.audit_logs import router as audit_logs_router
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -26,6 +26,7 @@ app.include_router(users_router, prefix="/api/v1")
 app.include_router(services_router, prefix="/api/v1")
 app.include_router(monitoring_router, prefix="/api/v1")
 app.include_router(incidents_router, prefix="/api/v1")
+app.include_router(audit_logs_router,prefix="/api/v1",)
 
 
 # CORS configuration

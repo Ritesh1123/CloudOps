@@ -16,6 +16,7 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Services from "./pages/Services";
 import Incidents from "./pages/Incidents";
+import AuditLogs from "./pages/AuditLogs";
 
 function App() {
   return (
@@ -65,6 +66,12 @@ function App() {
               <Route
                 path="/incidents"
                 element={<Incidents />}
+              />
+
+              {/* Audit Logs - Day 16 */}
+              <Route
+                path="/audit-logs"
+                element={<AuditLogs />}
               />
 
             </Route>

@@ -9,6 +9,7 @@ import {
   Settings,
   LogOut,
   ChevronRight,
+  ShieldCheck,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -30,6 +31,12 @@ const links = [
     icon: AlertTriangle,
   },
   {
+    name: "Audit Logs",
+    path: "/audit-logs",
+    icon: ShieldCheck,
+    adminOnly: true,
+  },
+  {
     name: "Settings",
     path: "/settings",
     icon: Settings,
@@ -39,6 +46,12 @@ const links = [
 export default function Sidebar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+
+  const isAdmin = user?.role?.toUpperCase() === "ADMIN";
+
+  const visibleLinks = links.filter(
+    (link) => !link.adminOnly || isAdmin
+  );
 
   const handleLogout = () => {
     logout();
@@ -72,7 +85,7 @@ export default function Sidebar() {
         </p>
 
         <nav className="space-y-2">
-          {links.map(({ name, path, icon: Icon }) => (
+          {visibleLinks.map(({ name, path, icon: Icon }) => (
             <NavLink
               key={path}
               to={path}
