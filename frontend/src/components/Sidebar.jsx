@@ -10,6 +10,7 @@ import {
   LogOut,
   ChevronRight,
   ShieldCheck,
+  BarChart3,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -29,6 +30,11 @@ const links = [
     name: "Incidents",
     path: "/incidents",
     icon: AlertTriangle,
+  },
+  {
+    name: "Analytics",
+    path: "/analytics",
+    icon: BarChart3,
   },
   {
     name: "Audit Logs",

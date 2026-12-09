@@ -7,16 +7,20 @@ import {
 } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
+
 import ProtectedRoute from "./routes/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
 
-// Pages
+// Public pages
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+
+// Protected pages
 import Dashboard from "./pages/Dashboard";
 import Services from "./pages/Services";
 import Incidents from "./pages/Incidents";
 import AuditLogs from "./pages/AuditLogs";
+import Analytics from "./pages/Analytics";
 
 function App() {
   return (
@@ -42,12 +46,7 @@ function App() {
               {/* Default Route */}
               <Route
                 path="/"
-                element={
-                  <Navigate
-                    to="/dashboard"
-                    replace
-                  />
-                }
+                element={<Navigate to="/dashboard" replace />}
               />
 
               {/* Dashboard */}
@@ -68,10 +67,16 @@ function App() {
                 element={<Incidents />}
               />
 
-              {/* Audit Logs - Day 16 */}
+              {/* Audit Logs */}
               <Route
                 path="/audit-logs"
                 element={<AuditLogs />}
+              />
+
+              {/* Analytics */}
+              <Route
+                path="/analytics"
+                element={<Analytics />}
               />
 
             </Route>
